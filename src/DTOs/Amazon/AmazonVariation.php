@@ -9,6 +9,6 @@ class AmazonVariation extends Data
     public function __construct(
         public readonly string $asin,
         public readonly bool $selected,
-        public readonly array $dimensions,
+        public readonly ?array $dimensions = null,
     ) {}
 }

@@ -2,6 +2,7 @@
 
 namespace AlwaysOpen\OxylabsApi\DTOs\Amazon;
 
+use AlwaysOpen\OxylabsApi\DTOs\Casters\ResultContentCaster;
 use Illuminate\Support\Carbon;
 use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Casts\DateTimeInterfaceCast;
@@ -10,6 +11,7 @@ use Spatie\LaravelData\Data;
 class AmazonProductResult extends Data
 {
     public function __construct(
+        #[WithCast(ResultContentCaster::class)]
         public readonly AmazonProductResultContent|string $content,
         public readonly int $page,
         public readonly string $url,

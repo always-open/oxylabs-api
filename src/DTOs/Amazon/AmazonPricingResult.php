@@ -2,6 +2,7 @@
 
 namespace AlwaysOpen\OxylabsApi\DTOs\Amazon;
 
+use AlwaysOpen\OxylabsApi\DTOs\Casters\ResultContentCaster;
 use AlwaysOpen\OxylabsApi\Traits\Renderable;
 use Illuminate\Support\Carbon;
 use Spatie\LaravelData\Attributes\WithCast;
@@ -15,6 +16,7 @@ class AmazonPricingResult extends Data
     public const int MAX_PRICES_PER_PAGE = 10;
 
     public function __construct(
+        #[WithCast(ResultContentCaster::class)]
         public readonly AmazonPricingResultContent|string $content,
         public readonly int $page,
         public readonly string $url,

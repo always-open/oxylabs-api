@@ -2,6 +2,7 @@
 
 namespace AlwaysOpen\OxylabsApi\DTOs\Amazon;
 
+use AlwaysOpen\OxylabsApi\DTOs\Casters\ResultContentCaster;
 use AlwaysOpen\OxylabsApi\Traits\Renderable;
 use Illuminate\Support\Carbon;
 use Spatie\LaravelData\Attributes\WithCast;
@@ -13,6 +14,7 @@ class AmazonResult extends Data
     use Renderable;
 
     public function __construct(
+        #[WithCast(ResultContentCaster::class)]
         public readonly AmazonProductResultContent|string $content,
         public readonly int $page,
         public readonly string $url,

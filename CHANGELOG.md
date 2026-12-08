@@ -2,6 +2,23 @@
 
 All notable changes to `oxylabs-api` will be documented in this file.
 
+## Unreleased
+
+### Fixed
+
+- `AmazonProductResult`, `AmazonResult` and `AmazonPricingResult` now hydrate `content` through
+  `ResultContentCaster`. When the parsed content cannot be built, the result throws
+  `CannotCreateData` naming the property and the nested class and parameter that failed
+  (`Could not hydrate \`content\` of \`…AmazonProductResult\` as \`…AmazonProductResultContent\`:
+  Could not create \`…AmazonReview\`: … Parameters missing: id.`). Before, spatie's union fallback
+  handed the raw array to the constructor and the failure surfaced as
+  `TypeError: …Result::__construct(): Argument #1 ($content) must be of type …Content|string, array
+  given`, with the failing field lost. String content and already-built content objects are
+  unchanged.
+- Fields Oxylabs documents as optional in parsed `amazon_product` output are now nullable with a
+  `null` default: `AmazonDeliveryDetail::$date` and `$type` (buybox `delivery_details`),
+  `AmazonDeliveryDetailDate::$by`, and `AmazonVariation::$dimensions`.
+
 ## v0.10.1 - 2026-10-16
 
 ### Fixed

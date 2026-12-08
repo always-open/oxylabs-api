@@ -15,8 +15,9 @@ use Spatie\LaravelData\Support\DataProperty;
  * For a union-typed property laravel-data swallows the CannotCreateData raised
  * while building the content object and passes the raw array on, so the result's
  * constructor fails with "must be of type …Content|string, array given" and the
- * missing or malformed field is lost. This cast builds the content object itself
- * and rethrows the failure with the property it came from.
+ * missing or malformed field is lost. This cast builds the content object itself,
+ * with the caller's creation context, and rethrows the failure with the property
+ * it came from.
  *
  * Strings (raw HTML, empty content) and already-built objects fall through to
  * laravel-data's own handling unchanged.
@@ -32,7 +33,7 @@ class ResultContentCaster implements Cast
         }
 
         try {
-            return $contentClass::from($value);
+            return $contentClass::factory($context)->from($value);
         } catch (CannotCreateData $e) {
             throw new CannotCreateData(
                 "Could not hydrate `{$property->name}` of `{$property->className}` as `{$contentClass}`: {$e->getMessage()}",

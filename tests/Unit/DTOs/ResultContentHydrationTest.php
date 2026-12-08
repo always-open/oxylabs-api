@@ -11,7 +11,10 @@ use AlwaysOpen\OxylabsApi\OxylabsApiClient;
 use AlwaysOpen\OxylabsApi\Tests\BaseTest;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
+use Spatie\LaravelData\Casts\Cast;
 use Spatie\LaravelData\Exceptions\CannotCreateData;
+use Spatie\LaravelData\Support\Creation\CreationContext;
+use Spatie\LaravelData\Support\DataProperty;
 
 class ResultContentHydrationTest extends BaseTest
 {
@@ -101,6 +104,32 @@ class ResultContentHydrationTest extends BaseTest
         );
 
         $this->assertIsString($response->results[0]->content);
+    }
+
+    public function test_creation_context_settings_reach_the_content(): void
+    {
+        $uppercase = new class implements Cast
+        {
+            public function cast(DataProperty $property, mixed $value, array $properties, CreationContext $context): mixed
+            {
+                return strtoupper($value);
+            }
+        };
+
+        $result = AmazonProductResult::factory()
+            ->withCast('string', $uppercase)
+            ->from([
+                'content' => ['asin' => 'b0846g5n74', 'title' => 'Folding table'],
+                'page' => 1,
+                'url' => 'https://www.amazon.com/dp/b0846g5n74',
+                'job_id' => '7362153370909442049',
+                'is_render_forced' => false,
+                'status_code' => 200,
+            ]);
+
+        $this->assertSame('HTTPS://WWW.AMAZON.COM/DP/B0846G5N74', $result->url);
+        $this->assertSame('FOLDING TABLE', $result->content->title);
+        $this->assertSame('B0846G5N74', $result->content->asin);
     }
 
     public function test_hydrated_content_object_is_kept_as_is(): void
